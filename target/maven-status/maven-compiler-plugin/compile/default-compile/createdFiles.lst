@@ -1,0 +1,7 @@
+com/shopease/controller/ShopController.class
+com/shopease/service/ProductService.class
+com/shopease/repository/ProductRepository.class
+com/shopease/ShopEaseApplication.class
+com/shopease/controller/ProductController.class
+com/shopease/DataLoader.class
+com/shopease/model/Product.class

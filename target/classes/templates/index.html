@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase - Online Shopping</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff7fb,
+                    #f5f2ff,
+                    #eefcfb
+                );
+
+            color: #55465f;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #f7ddec,
+                    #e9e2f8,
+                    #ddf2f1
+                );
+
+            box-shadow:
+                0 4px 20px rgba(100, 70, 100, 0.12);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: auto;
+
+            height: 82px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 35px;
+        }
+
+        .logo {
+            font-size: 31px;
+            font-weight: 800;
+
+            color: #69556f;
+        }
+
+        .logo span {
+            color: #c786aa;
+        }
+
+        .flower {
+            font-size: 28px;
+            margin-left: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #665a69;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #c27da4;
+        }
+
+        .cart {
+            border: none;
+
+            background: white;
+
+            padding: 13px 22px;
+
+            border-radius: 30px;
+
+            font-size: 16px;
+            font-weight: 700;
+
+            color: #66556a;
+
+            box-shadow:
+                0 5px 18px rgba(90, 70, 90, 0.12);
+
+            cursor: pointer;
+        }
+
+        #cartCount {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 27px;
+            height: 27px;
+
+            border-radius: 50%;
+
+            background: #c98aaa;
+            color: white;
+
+            margin-left: 8px;
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+
+            padding:
+                45px
+                20px
+                25px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            color: #5d5065;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #887a91;
+            font-size: 18px;
+        }
+
+        /* CATEGORY */
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+            padding: 10px 20px 30px;
+        }
+
+        .category {
+            border: none;
+
+            padding:
+                11px
+                22px;
+
+            border-radius: 25px;
+
+            background: #f5e8f1;
+
+            color: #776078;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .category:hover,
+        .category.active {
+            background: #c98aaa;
+            color: white;
+        }
+
+        /* PRODUCTS */
+
+        .products-container {
+
+            max-width: 1400px;
+
+            margin:
+                auto;
+
+            padding:
+                10px
+                35px
+                60px;
+        }
+
+        .products {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(
+                        245px,
+                        1fr
+                    )
+                );
+
+            gap: 28px;
+        }
+
+        .product-card {
+
+            background: white;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 10px 35px
+                rgba(
+                    90,
+                    70,
+                    100,
+                    0.10
+                );
+
+            transition:
+                transform 0.25s,
+                box-shadow 0.25s;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+
+            transform:
+                translateY(-7px);
+
+            box-shadow:
+                0 18px 45px
+                rgba(
+                    90,
+                    70,
+                    100,
+                    0.17
+                );
+        }
+
+        .image-box {
+
+            width: 100%;
+            height: 245px;
+
+            background:
+                #f7f0f5;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+        }
+
+        .image-box img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition:
+                transform 0.3s;
+        }
+
+        .product-card:hover
+        .image-box img {
+
+            transform:
+                scale(1.04);
+        }
+
+        .product-info {
+
+            padding: 20px;
+
+            display: flex;
+            flex-direction: column;
+
+            flex: 1;
+        }
+
+        .badge {
+
+            display: inline-block;
+
+            width: fit-content;
+
+            background: #f6e5ef;
+
+            color: #a56d8e;
+
+            padding:
+                7px
+                12px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .product-name {
+
+            font-size: 19px;
+
+            font-weight: 800;
+
+            color: #5a4b61;
+
+            min-height: 48px;
+
+            margin-bottom: 10px;
+        }
+
+        .tags {
+
+            display: flex;
+            gap: 8px;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 18px;
+        }
+
+        .tag {
+
+            background: #faf6f9;
+
+            border-radius: 20px;
+
+            padding:
+                6px
+                10px;
+
+            font-size: 12px;
+
+            color: #817481;
+        }
+
+        .bottom {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-top: auto;
+        }
+
+        .price {
+
+            font-size: 22px;
+
+            font-weight: 800;
+
+            color: #a45d80;
+        }
+
+        .add-btn {
+
+            border: none;
+
+            background: #c98aaa;
+
+            color: white;
+
+            padding:
+                11px
+                15px;
+
+            border-radius: 25px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .add-btn:hover {
+
+            background: #b57896;
+
+            transform:
+                translateY(-2px);
+        }
+
+        /* EMPTY */
+
+        .empty {
+
+            text-align: center;
+
+            padding: 60px;
+
+            color: #8b7d90;
+        }
+
+        /* FOOTER */
+
+        footer {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #f7e5f0,
+                    #eee8fa,
+                    #e2f3f1
+                );
+
+            text-align: center;
+
+            padding: 30px;
+
+            color: #806b83;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 700px) {
+
+            nav {
+                height: auto;
+
+                padding:
+                    20px;
+
+                flex-direction: column;
+
+                gap: 18px;
+            }
+
+            .nav-links {
+
+                gap: 15px;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .products-container {
+                padding:
+                    10px
+                    18px
+                    40px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <nav>
+
+        <div class="logo">
+            Shop<span>Ease</span>
+            <span class="flower">🌸</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a onclick="showAll()">
+                Home
+            </a>
+
+            <a onclick="showAll()">
+                Products
+            </a>
+
+            <a href="#categories">
+                Categories
+            </a>
+
+            <button class="cart">
+                🛒 Cart
+                <span id="cartCount">0</span>
+            </button>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<section class="hero">
+
+    <h1>
+        Our Collection 🛍️
+    </h1>
+
+    <p>
+        Carefully selected products for your everyday life.
+    </p>
+
+</section>
+
+
+<section
+    class="categories"
+    id="categories">
+
+    <button
+        class="category active"
+        onclick="filterProducts('All', this)">
+        All
+    </button>
+
+    <button
+        class="category"
+        onclick="filterProducts('Electronics', this)">
+        Electronics
+    </button>
+
+    <button
+        class="category"
+        onclick="filterProducts('Fashion', this)">
+        Fashion
+    </button>
+
+    <button
+        class="category"
+        onclick="filterProducts('Accessories', this)">
+        Accessories
+    </button>
+
+    <button
+        class="category"
+        onclick="filterProducts('Bags', this)">
+        Bags
+    </button>
+
+    <button
+        class="category"
+        onclick="filterProducts('Home', this)">
+        Home
+    </button>
+
+</section>
+
+
+<main class="products-container">
+
+    <div
+        id="products"
+        class="products">
+
+        <div class="empty">
+            Loading products...
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    🌸 ShopEase —
+    Shopping made simple, calm and beautiful.
+
+</footer>
+
+
+<script>
+
+    let allProducts = [];
+
+    let currentCategory = "All";
+
+
+    const productNames = [
+
+        "Sony ULT Wireless Headphones",
+
+        "Pablo Raez Quartz Watch",
+
+        "Travel Laptop Backpack",
+
+        "Casual Fashion T-Shirt",
+
+        "Cute Bear Ceramic Mug",
+
+        "Forest Print Fashion Shoes",
+
+        "Elegant Everyday Backpack",
+
+        "Stylish Casual Outfit"
+
+    ];
+
+
+    const categories = [
+
+        "Electronics",
+
+        "Accessories",
+
+        "Bags",
+
+        "Fashion",
+
+        "Home",
+
+        "Fashion",
+
+        "Bags",
+
+        "Fashion"
+
+    ];
+
+
+    const prices = [
+
+        2499,
+
+        1899,
+
+        1299,
+
+        699,
+
+        399,
+
+        1599,
+
+        999,
+
+        899
+
+    ];
+
+
+    const tags = [
+
+        ["Black", "Modern"],
+
+        ["Black", "Elegant"],
+
+        ["Brown", "Minimal"],
+
+        ["Blue", "Casual"],
+
+        ["Pink", "Cute"],
+
+        ["Blue", "Comfortable"],
+
+        ["Black", "Travel"],
+
+        ["Blue", "Stylish"]
+
+    ];
+
+
+    async function loadProducts() {
+
+        try {
+
+            const response =
+                await fetch("/api/images");
+
+            const images =
+                await response.json();
+
+            if (!images.length) {
+
+                document.getElementById(
+                    "products"
+                ).innerHTML =
+                    `<div class="empty">
+                        No images found.
+                    </div>`;
+
+                return;
+            }
+
+
+            allProducts =
+                images.map(
+                    (image, index) => ({
+
+                        image: image,
+
+                        name:
+                            productNames[
+                                index %
+                                productNames.length
+                            ],
+
+                        category:
+                            categories[
+                                index %
+                                categories.length
+                            ],
+
+                        price:
+                            prices[
+                                index %
+                                prices.length
+                            ],
+
+                        tags:
+                            tags[
+                                index %
+                                tags.length
+                            ]
+
+                    })
+                );
+
+
+            renderProducts(
+                allProducts
+            );
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            document.getElementById(
+                "products"
+            ).innerHTML =
+                `<div class="empty">
+                    Unable to load products.
+                </div>`;
+        }
+
+    }
+
+
+    function renderProducts(products) {
+
+        const container =
+            document.getElementById(
+                "products"
+            );
+
+
+        if (!products.length) {
+
+            container.innerHTML =
+                `<div class="empty">
+                    No products found.
+                </div>`;
+
+            return;
+        }
+
+
+        container.innerHTML =
+            products.map(
+                (product, index) => `
+
+                <article
+                    class="product-card">
+
+                    <div
+                        class="image-box">
+
+                        <img
+                            src="${product.image}"
+                            alt="${product.name}"
+                            loading="lazy"
+                            onerror="this.style.display='none'">
+
+                    </div>
+
+                    <div
+                        class="product-info">
+
+                        <span
+                            class="badge">
+
+                            ${product.category}
+
+                        </span>
+
+                        <h2
+                            class="product-name">
+
+                            ${product.name}
+
+                        </h2>
+
+                        <div
+                            class="tags">
+
+                            <span
+                                class="tag">
+
+                                🌸 ${product.tags[0]}
+
+                            </span>
+
+                            <span
+                                class="tag">
+
+                                ✨ ${product.tags[1]}
+
+                            </span>
+
+                        </div>
+
+                        <div
+                            class="bottom">
+
+                            <span
+                                class="price">
+
+                                ₹${product.price}
+
+                            </span>
+
+                            <button
+                                class="add-btn"
+                                onclick="addToCart('${product.name.replace(/'/g, "\\'")}')">
+
+                                Add to Cart 🛒
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            `
+            ).join("");
+
+    }
+
+
+    function filterProducts(
+        category,
+        button
+    ) {
+
+        currentCategory =
+            category;
+
+
+        document
+            .querySelectorAll(
+                ".category"
+            )
+            .forEach(
+                btn =>
+                    btn.classList
+                       .remove("active")
+            );
+
+
+        button.classList
+              .add("active");
+
+
+        if (category === "All") {
+
+            renderProducts(
+                allProducts
+            );
+
+        } else {
+
+            renderProducts(
+
+                allProducts.filter(
+                    product =>
+                        product.category
+                        === category
+                )
+
+            );
+
+        }
+
+    }
+
+
+    function showAll() {
+
+        currentCategory =
+            "All";
+
+
+        document
+            .querySelectorAll(
+                ".category"
+            )
+            .forEach(
+                btn =>
+                    btn.classList
+                       .remove("active")
+            );
+
+
+        document
+            .querySelector(
+                ".category"
+            )
+            .classList
+            .add("active");
+
+
+        renderProducts(
+            allProducts
+        );
+
+    }
+
+
+    async function addToCart(
+        product
+    ) {
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/cart/add?product="
+                    +
+                    encodeURIComponent(
+                        product
+                    ),
+                    {
+                        method: "POST"
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            document.getElementById(
+                "cartCount"
+            ).textContent =
+                data.count;
+
+
+        } catch (error) {
+
+            console.error(error);
+
+        }
+
+    }
+
+
+    async function loadCartCount() {
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/cart/count"
+                );
+
+            const data =
+                await response.json();
+
+            document.getElementById(
+                "cartCount"
+            ).textContent =
+                data.count;
+
+        } catch (error) {
+
+            console.error(error);
+
+        }
+
+    }
+
+
+    loadProducts();
+
+    loadCartCount();
+
+</script>
+
+
+</body>
+
+</html>
+

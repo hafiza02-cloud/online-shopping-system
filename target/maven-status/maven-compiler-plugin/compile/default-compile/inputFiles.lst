@@ -1,0 +1,7 @@
+/workspaces/online-shopping-system/src/main/java/com/shopease/DataLoader.java
+/workspaces/online-shopping-system/src/main/java/com/shopease/ShopEaseApplication.java
+/workspaces/online-shopping-system/src/main/java/com/shopease/controller/ProductController.java
+/workspaces/online-shopping-system/src/main/java/com/shopease/controller/ShopController.java
+/workspaces/online-shopping-system/src/main/java/com/shopease/model/Product.java
+/workspaces/online-shopping-system/src/main/java/com/shopease/repository/ProductRepository.java
+/workspaces/online-shopping-system/src/main/java/com/shopease/service/ProductService.java

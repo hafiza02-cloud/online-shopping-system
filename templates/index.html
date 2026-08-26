@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase - Online Shopping</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header>
+
+    <div class="top-bar">
+        FREE SHIPPING ON ORDERS ABOVE ₹999
+    </div>
+
+    <nav>
+
+        <a href="/" class="logo">
+            Shop<span>Ease</span>
+        </a>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search products..."
+            >
+
+            <button onclick="searchProducts()">
+                🔍
+            </button>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="#products">
+                Products
+            </a>
+
+            <button
+                class="cart-button"
+                onclick="openCart()">
+
+                🛒 Cart
+                <span id="cartCount">0</span>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="hero-small">
+            WELCOME TO SHOPEASE
+        </p>
+
+        <h1>
+            Shop Smart.<br>
+            Shop Easy.
+        </h1>
+
+        <p>
+            Discover fashion, accessories,
+            electronics and everyday products
+            at ShopEase.
+        </p>
+
+        <a
+            href="#products"
+            class="hero-button">
+
+            SHOP NOW
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="categories-section">
+
+    <h2>Shop By Category</h2>
+
+    <p class="section-subtitle">
+        Explore our collections
+    </p>
+
+    <div class="categories">
+
+        <div
+            class="category-card"
+            onclick="loadCategory('Men')">
+
+            <img
+                src="/images/Men_watch_1.jpg"
+                alt="Men">
+
+            <span>Men</span>
+
+        </div>
+
+
+        <div
+            class="category-card"
+            onclick="loadCategory('Women')">
+
+            <img
+                src="/images/women_jeans_1.jpg"
+                alt="Women">
+
+            <span>Women</span>
+
+        </div>
+
+
+        <div
+            class="category-card"
+            onclick="loadCategory('Shoes')">
+
+            <img
+                src="/images/women_shoes_1.jpg"
+                alt="Shoes">
+
+            <span>Shoes</span>
+
+        </div>
+
+
+        <div
+            class="category-card"
+            onclick="loadCategory('Bags')">
+
+            <img
+                src="/images/backpack_1.jpg"
+                alt="Bags">
+
+            <span>Bags</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section
+    class="products-section"
+    id="products">
+
+    <h2>Our Products</h2>
+
+    <p class="section-subtitle">
+        Find something you love
+    </p>
+
+    <div class="filters">
+
+        <button onclick="loadProducts()">
+            All
+        </button>
+
+        <button onclick="loadCategory('Men')">
+            Men
+        </button>
+
+        <button onclick="loadCategory('Women')">
+            Women
+        </button>
+
+        <button onclick="loadCategory('Shoes')">
+            Shoes
+        </button>
+
+        <button onclick="loadCategory('Bags')">
+            Bags
+        </button>
+
+        <button onclick="loadCategory('Electronics')">
+            Electronics
+        </button>
+
+        <button onclick="loadCategory('Home')">
+            Home
+        </button>
+
+    </div>
+
+
+    <div
+        id="productGrid"
+        class="product-grid">
+
+        <p class="loading">
+            Loading products...
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="features">
+
+    <div>
+        <span>🚚</span>
+        <h3>Fast Delivery</h3>
+        <p>Fast delivery to your doorstep.</p>
+    </div>
+
+    <div>
+        <span>🔒</span>
+        <h3>Secure Shopping</h3>
+        <p>Safe and secure shopping.</p>
+    </div>
+
+    <div>
+        <span>↩️</span>
+        <h3>Easy Returns</h3>
+        <p>Simple and convenient returns.</p>
+    </div>
+
+    <div>
+        <span>💬</span>
+        <h3>Customer Support</h3>
+        <p>We're here whenever you need help.</p>
+    </div>
+
+</section>
+
+
+<div
+    id="overlay"
+    class="overlay"
+    onclick="closeCart()">
+</div>
+
+
+<aside
+    id="cartPanel"
+    class="cart-panel">
+
+    <div class="cart-header">
+
+        <h2>Your Cart</h2>
+
+        <button onclick="closeCart()">
+            ×
+        </button>
+
+    </div>
+
+
+    <div
+        id="cartItems"
+        class="cart-items">
+
+    </div>
+
+
+    <div class="cart-footer">
+
+        <div class="cart-total">
+
+            <span>Total</span>
+
+            <strong>
+                ₹<span id="cartTotal">0.00</span>
+            </strong>
+
+        </div>
+
+        <button
+            class="checkout-button"
+            onclick="checkout()">
+
+            Proceed to Checkout
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<footer>
+
+    <h2>
+        Shop<span>Ease</span>
+    </h2>
+
+    <p>
+        Your online shopping destination.
+    </p>
+
+    <p class="copyright">
+        © 2026 ShopEase. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script src="/js/app.js"></script>
+
+</body>
+
+</html>
